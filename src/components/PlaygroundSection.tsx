@@ -59,7 +59,7 @@ export const PlaygroundSection: React.FC = () => {
 
           {/* Heading */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-normal text-text-primary tracking-tight">
-            Live <span className="font-display italic text-text-primary">playground</span>
+            Live <span className="font-display italic accent-gradient-text">playground</span>
           </h2>
 
           <p className="text-sm text-muted max-w-md mx-auto mt-4 font-normal">
@@ -84,7 +84,7 @@ export const PlaygroundSection: React.FC = () => {
                 onClick={() => setActive(t.id)}
                 className={`flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-all ${
                   on
-                    ? 'accent-gradient text-bg'
+                    ? 'accent-gradient text-on-accent'
                     : 'text-muted hover:text-text-primary'
                 }`}
               >
@@ -101,7 +101,7 @@ export const PlaygroundSection: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="mt-8 rounded-3xl border border-stroke bg-surface/40 p-4 sm:p-6 md:p-9"
+          className="mt-8 rounded-3xl border border-stroke bg-surface paper-card p-4 sm:p-6 md:p-9"
         >
           <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-2xl">
@@ -121,7 +121,7 @@ export const PlaygroundSection: React.FC = () => {
               href={current.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stroke bg-bg px-4 py-2 text-xs font-mono text-emerald-400 transition-colors hover:bg-surface"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stroke bg-bg px-4 py-2 text-xs font-mono text-text-primary transition-colors hover:bg-surface"
             >
               <span>Full app</span>
               <span>↗</span>

@@ -18,8 +18,8 @@ import { telemetry } from '../lib/telemetry';
 // contributions. Missing APIs are imputed and labeled. Nothing leaves the page.
 // ---------------------------------------------------------------------------
 
-const POS = '#34d399'; // emerald-400
-const NEG = '#f87171'; // rose-400
+const POS = '#087653';
+const NEG = '#b43353';
 
 const Dial: React.FC<{ p: number; approved: boolean }> = ({ p, approved }) => {
   const r = 56;

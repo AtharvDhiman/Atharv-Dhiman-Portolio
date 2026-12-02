@@ -9,14 +9,9 @@ interface StatItem {
 
 const STATS: StatItem[] = [
   {
-    value: '51,336',
-    label: 'Applicants Scored',
-    sublabel: 'Bharat Electronics Ltd (BEL) credit pipeline',
-  },
-  {
     value: '0.989',
-    label: 'F1 Score',
-    sublabel: 'Gradient Boosting, 98–99% per-class precision on BEL FinRisk',
+    label: 'FinRisk F1 score',
+    sublabel: 'Gradient Boosting, 98–99% per-class precision',
   },
   {
     value: '99.06%',
@@ -32,34 +27,29 @@ const STATS: StatItem[] = [
 
 export const StatsSection: React.FC = () => {
   return (
-    <section className="bg-bg py-16 md:py-24 border-y border-stroke/50 select-none">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {STATS.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: idx * 0.15 }}
-              viewport={{ once: true }}
-              className="flex flex-col items-start p-6 md:p-7 bg-surface/20 border border-stroke rounded-3xl relative overflow-hidden group hover:border-stroke/80 transition-all duration-300"
-            >
-              {/* Subtle background glow */}
-              <div className="absolute -right-8 -bottom-8 w-32 h-32 accent-gradient rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
-
-              <span className="text-4xl md:text-5xl font-display italic text-text-primary mb-3 tracking-tight">
-                {stat.value}
-              </span>
-              <h3 className="text-base md:text-lg font-medium text-text-primary mb-1">
-                {stat.label}
-              </h3>
-              <p className="text-xs text-muted font-normal">
-                {stat.sublabel}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section id="impact" aria-label="Model results" className="border-y border-stroke bg-tint">
+      <dl className="editorial-wrap grid divide-y divide-stroke sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {STATS.map((stat, index) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-[6rem_1fr] items-center gap-x-3 py-5 sm:grid-cols-1 sm:gap-1 sm:px-5 sm:py-6 lg:grid-cols-[auto_1fr] lg:gap-x-4"
+          >
+            <dt className="col-start-2 row-start-1 self-end text-sm font-semibold sm:col-start-1 sm:row-start-2 lg:col-start-2 lg:row-start-1">
+              {stat.label}
+            </dt>
+            <dd className="col-start-1 row-span-2 row-start-1 font-display text-4xl leading-none text-accent sm:row-span-1 lg:row-span-2 lg:text-5xl">
+              {stat.value}
+            </dd>
+            <dd className="col-start-2 row-start-2 text-xs leading-relaxed text-muted sm:col-start-1 sm:row-start-3 lg:col-start-2 lg:row-start-2">
+              {stat.sublabel}
+            </dd>
+          </motion.div>
+        ))}
+      </dl>
     </section>
   );
 };

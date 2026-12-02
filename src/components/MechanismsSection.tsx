@@ -73,7 +73,7 @@ export const MechanismsSection: React.FC = () => {
 
   return (
     <>
-      <section id="mechanisms" className="bg-bg py-16 md:py-24 relative select-none border-t border-stroke/40">
+      <section id="mechanisms" className="bg-tint py-16 md:py-24 relative select-none border-y border-stroke/70">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -90,7 +90,7 @@ export const MechanismsSection: React.FC = () => {
               <div className="w-8 h-px bg-stroke" />
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-normal text-text-primary tracking-tight">
-              Pick a <span className="font-display italic">mechanism</span>
+              Pick a <span className="font-display italic accent-gradient-text">mechanism</span>
             </h2>
             <p className="text-sm text-muted max-w-lg mx-auto mt-4 font-normal">
               Each one is a real, live system — trained, scored, and computed in
@@ -106,22 +106,27 @@ export const MechanismsSection: React.FC = () => {
             viewport={{ once: true, margin: '-60px' }}
             className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
           >
-            {CARDS.map((c) => {
+            {CARDS.map((c, index) => {
               const isActive = active === c.id;
               return (
-                <button
+                <motion.button
                   key={c.id}
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.55, delay: index * 0.08, ease: 'easeOut' }}
+                  viewport={{ once: true, amount: 0.2 }}
                   onClick={() => onCard(c)}
-                  className={`group rounded-3xl border p-5 text-left transition-all duration-300 cursor-pointer ${
+                  className={`group rounded-3xl border p-5 text-left paper-card transition-[background-color,border-color,box-shadow] duration-300 cursor-pointer ${
                     isActive
-                      ? 'border-accent/60 bg-surface/70'
-                      : 'border-stroke bg-surface/40 hover:border-stroke/90 hover:bg-surface/60'
+                      ? 'border-accent/60 bg-surface'
+                      : 'border-stroke bg-surface/80 hover:border-accent/35 hover:bg-surface'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] text-muted">{c.id}</span>
                     <span className={`font-mono text-[9px] uppercase tracking-widest ${
-                      isActive ? 'text-accent' : 'text-muted/70'
+                      isActive ? 'text-accent' : 'text-muted'
                     }`}>
                       {c.action === 'hero' ? 'always live ↑' : c.action === 'lab' ? '/lab ↗' : isActive ? '● running — close' : 'open ↓'}
                     </span>
@@ -131,12 +136,12 @@ export const MechanismsSection: React.FC = () => {
                     {c.discipline}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-muted">{c.blurb}</p>
-                </button>
+                </motion.button>
               );
             })}
           </motion.div>
 
-          <p className="mt-4 text-center font-mono text-[9px] text-muted/70">
+          <p className="mt-4 text-center font-mono text-[9px] text-muted">
             every mechanism makes zero network requests and stores nothing about
             you. closing one shuts it down completely.
           </p>

@@ -19,7 +19,7 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
-/** color index: 0 = theme text, 1 = ice blue, 2 = warm amber */
+/** color index: 0 = text, 1 = sky blue, 2 = warm amber */
 interface StarBase {
   x: number;
   y: number;

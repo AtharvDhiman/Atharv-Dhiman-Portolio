@@ -1,316 +1,340 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface Project {
   id: string;
   title: string;
   category: string;
+  domain: string;
   year: string;
-  colSpan: string;
-  aspectRatio: string;
   imageUrl: string;
   demoUrl?: string;
+  demoLabel?: string;
   repoUrl?: string;
+  summary: string;
   description: string;
   highlights: string[];
   skills: string[];
 }
 
+const FEATURED_PROJECT: Project = {
+  id: 'finrisk',
+  domain: 'Finance',
+  title: 'FinRisk — Credit Risk & Smart Loan Engine',
+  category: 'Bharat Electronics Limited internship',
+  year: '2026',
+  imageUrl: '/projects/finrisk.jpg',
+  demoUrl: 'https://fin-risk-credit-risk-and-loan-recom-five.vercel.app',
+  summary: 'I built and deployed a credit scoring and loan recommendation tool during my internship at Bharat Electronics Limited.',
+  description: 'Owned FinRisk end to end during a four-week internship at Bharat Electronics Limited (BEL) Central Research Laboratory. Built on 51,336 records and 61 credit-bureau features from the Leading Indian Bank & CIBIL Real-World Dataset (Kaggle), removed 19 redundant or high-null features, and engineered credit-health and income-to-trade-line features. Gradient Boosting reached 0.989 F1 with 98–99% per-class precision. Deployed four risk tiers with loan caps, rates, tenures, 30% FOIR guardrails and risk-adjusted EMI caps, covering a Rs.1,118 Cr book across 45,160 eligible applicants. The Flask app supports live and bulk CSV scoring plus a Power BI star-schema export.',
+  highlights: ['0.989 F1 · 98–99% Precision', '51,336 Records · 61 Features', '45,160 Eligible Applicants', 'Power BI Star-Schema Export'],
+  skills: ['Python', 'Flask', 'Scikit-Learn', 'PostgreSQL', 'Power BI'],
+};
+
 const PROJECTS: Project[] = [
   {
-    id: 'finrisk',
-    title: 'FinRisk — Credit Risk & Smart Loan Engine',
-    category: 'BEL Internship Assigned Project',
-    year: '2026',
-    colSpan: 'md:col-span-6',
-    aspectRatio: 'aspect-[16/10]',
-    imageUrl: '/projects/finrisk.jpg',
-    demoUrl: 'https://fin-risk-credit-risk-and-loan-recom-five.vercel.app',
-    description: 'Sole owner of an end-to-end credit risk assessment brief at Bharat Electronics Limited (BEL) Central Research Laboratory. Scored 51,336 applicant records merged from internal bank systems and CIBIL bureau data into four risk tiers with tier-specific caps and FOIR (≤30%) guardrails.',
-    highlights: ['0.989 F1 (98–99% Precision)', '51,336 Applicants Scored', 'Power BI Star-Schema Export'],
-    skills: ['Python', 'Flask', 'Scikit-Learn', 'PostgreSQL', 'Power BI'],
-  },
-  {
     id: 'plantguard',
+    domain: 'Agriculture',
     title: 'PlantGuard AI — Plant Disease Detection',
-    category: 'Final Year Project · Published Research',
+    category: 'Final year project · Published research',
     year: '2026',
-    colSpan: 'md:col-span-6',
-    aspectRatio: 'aspect-[16/10]',
     imageUrl: '/projects/plantguard.png',
     demoUrl: 'https://plant-disease-detection-x3y4.onrender.com/',
     repoUrl: 'https://github.com/AtharvDhiman/plant-disease-detection',
+    summary: 'An image classifier for 38 plant disease and healthy classes, with a heat map that shows what drove each prediction.',
     description: 'Trained CNN models with CBAM attention to classify 38 disease and healthy classes across 14 plant species; the deployed EfficientNet-B0 reached 99.06% test accuracy and 0.9904 macro F1 on 17,572 held-out images. Calibrated confidence scores, an image-quality gate and Grad-CAM heat maps let the app decline unreliable photos and show what drove each prediction, at about 31 ms CPU inference per image on Render. Presented as a research paper at ICABCR-2026. The card art is an illustrative Grad-CAM-style render drawn by a script in this site’s repo, not model output.',
-    highlights: ['99.06% Test Accuracy', '0.9904 Macro F1', '38 Classes · 14 Species', '~31 ms CPU Inference'],
+    highlights: ['99.06% test accuracy', '0.9904 Macro F1', '38 Classes · 14 Species', '~31 ms CPU Inference'],
     skills: ['PyTorch', 'CBAM Attention', 'Grad-CAM', 'ONNX Runtime'],
   },
   {
     id: 'retainai',
+    domain: 'Business analytics',
     title: 'RetainAI — Employee Flight Risk Platform',
-    category: 'Predictive HR Analytics & ML',
+    category: 'HR analytics',
     year: '2026',
-    colSpan: 'md:col-span-6',
-    aspectRatio: 'aspect-[16/10]',
     imageUrl: '/projects/retainai.jpg',
     demoUrl: 'https://employee-attrition-system.vercel.app/',
+    summary: 'A web app that forecasts employee attrition and surfaces the factors most associated with it.',
     description: 'Cloud-deployed predictive analytics web application forecasting employee attrition risk at 91.6% accuracy. Model comparison across Logistic Regression, Random Forest and Gradient Boosting surfaces the key attrition drivers — overtime, commute distance and compensation.',
-    highlights: ['91.6% Attrition Accuracy', 'Key Driver Analysis', 'Batch CSV Processor'],
+    highlights: ['91.6% attrition prediction accuracy', 'Key Driver Analysis', 'Batch CSV Processor'],
     skills: ['Python', 'Flask', 'Scikit-Learn', 'Chart.js', 'PostgreSQL'],
   },
   {
     id: 'clv',
+    domain: 'Business analytics',
     title: 'Customer Lifetime Value Prediction',
     category: 'HCLTech Career Shaper',
     year: '2026',
-    colSpan: 'md:col-span-6',
-    aspectRatio: 'aspect-[16/10]',
     imageUrl: '/projects/clv.png',
     repoUrl: 'https://github.com/AtharvDhiman/HCL-Shaper-Project',
+    summary: 'A 12-month customer value model and six segments that help identify where to focus retention efforts.',
     description: 'Modelled 12-month customer lifetime value for 500 customers with BG/NBD and Gamma-Gamma models; six retention-action segments show the top 20% of customers hold 92% of predicted value and only 27% are likely still active. Audited the supplied data first — total_spend turned out to be frequency × recency rather than order value, and the CLV and segment labels carried no signal — so they were rebuilt from the base columns. Linear, Random Forest, Gradient Boosting and MLP regressors were benchmarked (5-fold CV R² up to 0.93, tracked in MLflow) and a Streamlit app scores customers. The card plots the top-20% → 92% result on an illustrative curve.',
-    highlights: ['Top 20% = 92% of Value', '5-Fold CV R² up to 0.93', '500 Customers · 6 Segments'],
+    highlights: ['92% of predicted value in the top 20%', '5-Fold CV R² up to 0.93', '500 Customers · 6 Segments'],
     skills: ['Python', 'lifetimes', 'scikit-learn', 'MLflow', 'Streamlit'],
   },
   {
     id: 'crunchdao',
+    domain: 'Finance',
     title: 'CrunchDAO — Machine Learning Competitions',
-    category: 'Quant ML Competitions',
+    category: 'Quantitative modelling',
     year: '2026',
-    colSpan: 'md:col-span-12',
-    aspectRatio: 'aspect-[16/10] md:aspect-[21/8]',
     imageUrl: '/projects/crunchdao.png',
     demoUrl: 'https://hub.crunchdao.com',
+    demoLabel: 'Competition hub',
+    summary: 'Time series and tabular models evaluated on unseen financial data in live competitions.',
     description: 'Competing on live CrunchDAO leaderboards in Structural Break: Real-Time Edition, Synth: Synthetic Price Data and DataCrunch #2 — time-series and tabular modelling scored against out-of-sample financial data, where a submission only counts if it generalizes. The card art is the brief itself: a seeded random walk whose regime breaks at the dashed line, rendered by a from-scratch PNG encoder in this site’s repo.',
-    highlights: ['3 Live Leaderboards', 'Structural-Break Detection', 'Out-of-Sample Scoring'],
+    highlights: ['3 live leaderboards', 'Structural-Break Detection', 'Out-of-Sample Scoring'],
     skills: ['Python', 'pandas', 'scikit-learn', 'Time-Series Modelling'],
   },
 ];
 
-export const SelectedWorksSection: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+interface ProjectLinksProps {
+  project: Project;
+  onDetails?: () => void;
+  featured?: boolean;
+}
+
+function ProjectLinks({ project, onDetails, featured = false }: ProjectLinksProps) {
+  const linkClass = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline';
 
   return (
-    <section id="works" className="bg-bg py-16 md:py-24 relative select-none">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-          viewport={{ once: true, margin: '-100px' }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6"
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      {onDetails && (
+        <button
+          type="button"
+          onClick={onDetails}
+          aria-haspopup="dialog"
+          aria-label={(featured ? 'Read case study for ' : 'Details for ') + project.title}
+          className={featured
+            ? 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-opacity hover:opacity-85'
+            : linkClass + ' cursor-pointer'}
         >
-          <div>
-            {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-px bg-stroke" />
-              <span className="text-xs text-muted uppercase tracking-[0.3em] font-medium">
-                Featured Live Analytics Products
-              </span>
-            </div>
+          {featured ? 'Read case study' : 'Details'}
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
+      {project.demoUrl && (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={(project.demoLabel ?? 'Live demo') + ' for ' + project.title + ' (opens in a new tab)'}
+          className={linkClass}
+        >
+          {project.demoLabel ?? 'Live demo'} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {project.repoUrl && (
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={'View ' + project.title + ' on GitHub (opens in a new tab)'}
+          className={linkClass}
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  );
+}
 
-            {/* Heading */}
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-normal text-text-primary tracking-tight">
-              Selected <span className="font-display italic text-text-primary">projects</span>
-            </h2>
-          </div>
+export const SelectedWorksSection: React.FC = () => {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [query, setQuery] = useState('');
+  const [domain, setDomain] = useState('All');
+  const term = query.trim().toLowerCase();
+  function matches(project: Project) {
+    const searchable = [project.id, project.title, project.domain, project.category, project.summary,
+      project.description, ...project.skills, ...project.highlights].join(' ').toLowerCase();
+    return (domain === 'All' || project.domain === domain) && searchable.includes(term);
+  }
+  function clearFilters() {
+    setQuery('');
+    setDomain('All');
+  }
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#finrisk-project') clearFilters();
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  const showFeatured = matches(FEATURED_PROJECT);
+  const visibleProjects = PROJECTS.filter(matches);
+  const count = visibleProjects.length + Number(showFeatured);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-          <div className="flex flex-col md:items-end gap-3">
-            <p className="text-sm text-muted max-w-sm font-normal">
-              Cloud-deployed machine learning models for credit risk, plant disease detection, workforce attrition and customer lifetime value — plus live quant ML competition work.
-            </p>
-          </div>
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selectedProject && dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [selectedProject]);
+
+  return (
+    <section id="works" aria-labelledby="works-title" className="bg-bg py-14 md:py-20">
+      <div className="editorial-wrap">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mb-10"
+        >
+          <h2 id="works-title" className="font-display text-5xl leading-[0.95] tracking-tight text-text-primary md:text-7xl">
+            Selected <em className="font-normal text-accent">work</em>
+          </h2>
+          <p className="max-w-xs text-sm leading-relaxed text-muted">
+            Applied machine learning projects in finance, agriculture and customer analytics.
+          </p>
         </motion.div>
 
-        {/* Projects grid: 6/6 pairs (FinRisk + PlantGuard, RetainAI + CLV), CrunchDAO full-width below */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
-          {PROJECTS.map((project) => (
-            <motion.div
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <input type="search" aria-label="Search projects" placeholder="Search projects or skills"
+            value={query} onChange={event => setQuery(event.target.value)}
+            className="min-h-11 w-full rounded-full border border-stroke bg-surface px-4 text-sm sm:w-64" />
+          <div role="group" aria-label="Project domain" className="flex flex-wrap gap-2">
+            {['All', 'Finance', 'Agriculture', 'Business analytics'].map(option => (
+              <button key={option} type="button" aria-pressed={domain === option} onClick={() => setDomain(option)}
+                className="min-h-10 cursor-pointer rounded-full border border-stroke bg-surface px-4 text-sm text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent">
+                {option}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mb-4 flex items-center gap-4 text-sm text-muted">
+          <span role="status">{count ? `${count} project${count === 1 ? '' : 's'}` : 'No matching projects'}</span>
+          {(query || domain !== 'All') && <button type="button" onClick={clearFilters} className="editorial-link cursor-pointer">Clear filters</button>}
+        </div>
+
+        {showFeatured && <motion.article
+          id="finrisk-project"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.56, ease: 'easeOut' }}
+          viewport={{ once: true, amount: 0.12 }}
+          className="grid overflow-hidden rounded-2xl border border-stroke bg-tint md:grid-cols-[1.15fr_1fr]"
+        >
+          <div className="bg-accent md:relative">
+            <img
+              src={FEATURED_PROJECT.imageUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/10] w-full object-cover md:absolute md:inset-0 md:h-full md:aspect-auto"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <p className="font-mono text-xs leading-relaxed text-accent">
+              {FEATURED_PROJECT.category} <span aria-hidden="true">·</span> {FEATURED_PROJECT.year}
+            </p>
+            <h3 className="mt-3 font-display text-5xl leading-none text-text-primary lg:text-6xl">FinRisk</h3>
+            <p className="mt-2 text-base font-semibold text-text-primary">Credit risk and loan recommendations</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">{FEATURED_PROJECT.summary}</p>
+
+            <dl className="my-5 grid grid-cols-2 divide-x divide-stroke border-y border-stroke py-4">
+              <div className="pr-3">
+                <dt className="text-xs text-muted">Test F1 score</dt>
+                <dd className="mt-1 font-display text-3xl leading-none text-accent">0.989</dd>
+              </div>
+              <div className="pl-4">
+                <dt className="text-xs text-muted">Applicant records</dt>
+                <dd className="mt-1 font-display text-3xl leading-none text-accent">51,336</dd>
+              </div>
+            </dl>
+
+            <ProjectLinks project={FEATURED_PROJECT} onDetails={() => setSelectedProject(FEATURED_PROJECT)} featured />
+          </div>
+        </motion.article>}
+
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+          {visibleProjects.map((project, index) => (
+            <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              viewport={{ once: true, margin: '-50px' }}
-              onClick={() => setSelectedProject(project)}
-              className={`group relative overflow-hidden bg-surface border border-stroke rounded-3xl ${project.colSpan} cursor-pointer hover:border-stroke/90 transition-all duration-300`}
+              transition={{ duration: 0.48, delay: (index % 2) * 0.08, ease: 'easeOut' }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-stroke bg-surface transition-colors hover:border-accent/50"
             >
-              <div className={`w-full ${project.aspectRatio} relative overflow-hidden`}>
-                {/* Background Image */}
+              <div className="overflow-hidden border-b border-stroke/70 bg-tint">
                 <img
                   src={project.imageUrl}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[2/1] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                 />
-
-                {/* Halftone Overlay */}
-                <div className="absolute inset-0 halftone-overlay opacity-20 mix-blend-multiply pointer-events-none" />
-
-                {/* Card Top Information */}
-                <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-10 text-xs font-mono text-white/90">
-                  <span className="bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-                    {project.category}
-                  </span>
-                  <span className="bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-                    {project.year}
-                  </span>
+              </div>
+              <div className="flex flex-1 flex-col px-5 pt-5 pb-3 sm:px-6">
+                <div className="flex items-baseline justify-between gap-3 font-mono text-[11px] leading-relaxed text-muted">
+                  <span>{project.category}</span>
+                  <span>{project.year}</span>
                 </div>
-
-                {/* Hover Backdrop Overlay with Animated Gradient Pill Label */}
-                <div className="absolute inset-0 bg-bg/80 opacity-0 group-hover:opacity-100 transition-all duration-400 backdrop-blur-md flex flex-col items-center justify-center p-6 z-20 text-center">
-                  {/* Highlights pills */}
-                  <div className="flex flex-wrap justify-center gap-2 mb-4 max-w-md">
-                    {project.highlights.map((h, i) => (
-                      <span key={i} className="text-[11px] font-mono bg-surface border border-stroke px-2.5 py-1 rounded-full text-emerald-400">
-                        ✓ {h}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Pill with animated gradient border */}
-                  <div className="relative p-[1.5px] rounded-full accent-gradient animate-gradient-shift transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <div className="bg-white text-black px-6 py-3 rounded-full text-sm font-medium shadow-xl flex items-center gap-2">
-                      <span>View Details —</span>
-                      <span className="font-display italic font-semibold text-base">
-                        {project.title.split('—')[0].trim()}
-                      </span>
-                    </div>
-                  </div>
+                <h3 className="mt-2 font-display text-3xl leading-[1.1] text-text-primary">{project.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
+                <p className="mt-4 text-sm font-semibold text-accent">{project.highlights[0]}</p>
+                <div className="mt-3 border-t border-stroke/70 pt-1">
+                  <ProjectLinks project={project} onDetails={() => setSelectedProject(project)} />
                 </div>
               </div>
-
-              {/* Bottom Card Title Bar */}
-              <div className="p-6 md:p-7 bg-surface border-t border-stroke/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="text-lg md:text-xl font-medium text-text-primary mb-1">
-                    {project.title}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {project.skills.map((skill) => (
-                      <span key={skill} className="text-[11px] font-mono text-muted">
-                        • {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-xs font-mono text-muted border border-stroke px-4 py-2 rounded-full hover:text-text-primary hover:border-text-primary/40 transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>GitHub</span>
-                      <span>↗</span>
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-4 py-2 rounded-full hover:bg-emerald-900 transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>Live Demo</span>
-                      <span>↗</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
 
-      {/* Project Details Lightbox Modal */}
-      {selectedProject && (
-        <div
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[999] bg-black/90 backdrop-blur-xl flex items-center justify-center p-6 cursor-zoom-out animate-fadeIn overflow-y-auto"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full bg-surface border border-stroke rounded-3xl overflow-hidden shadow-2xl p-6 md:p-8 cursor-default my-8"
-          >
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="project-detail-title"
+        onClose={() => setSelectedProject(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-stroke bg-surface p-0 text-text-primary shadow-2xl backdrop:bg-text-primary/55 backdrop:backdrop-blur-sm"
+      >
+        {selectedProject && (
+          <div className="relative p-5 sm:p-8">
             <button
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-6 right-6 z-10 w-9 h-9 rounded-full bg-bg/80 border border-stroke text-white flex items-center justify-center text-sm hover:bg-white hover:text-black transition-colors"
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close project details"
+              className="absolute top-3 right-3 z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-stroke bg-surface text-text-primary hover:bg-tint sm:top-5 sm:right-5"
             >
-              ✕
+              <span aria-hidden="true">✕</span>
             </button>
 
-            {/* Modal Image Header */}
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-6 border border-stroke">
-              <img
-                src={selectedProject.imageUrl}
-                alt={selectedProject.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <img
+              src={selectedProject.imageUrl}
+              alt=""
+              className="mb-6 aspect-[2/1] w-full rounded-xl border border-stroke object-cover"
+            />
 
-            <span className="text-xs font-mono text-accent uppercase tracking-widest">
-              {selectedProject.category} // {selectedProject.year}
-            </span>
-
-            <h3 className="text-2xl md:text-3xl font-display italic text-text-primary mt-1 mb-4">
-              {selectedProject.title}
-            </h3>
-
-            <p className="text-sm text-muted leading-relaxed mb-6 font-normal">
-              {selectedProject.description}
+            <p className="font-mono text-xs text-accent">
+              {selectedProject.category} <span aria-hidden="true">·</span> {selectedProject.year}
             </p>
+            <h3 id="project-detail-title" className="mt-2 font-display text-4xl leading-none text-text-primary">{selectedProject.title}</h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{selectedProject.description}</p>
 
-            <div className="mb-6">
-              <h4 className="text-xs font-mono text-text-primary uppercase tracking-wider mb-2">
-                Key Metrics &amp; Implementations
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.highlights.map((h, i) => (
-                  <span key={i} className="text-xs font-mono bg-bg border border-stroke px-3 py-1.5 rounded-full text-emerald-400">
-                    ✓ {h}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <h4 className="mt-6 text-sm font-semibold text-text-primary">Results and implementation</h4>
+            <ul className="mt-2 grid gap-2 text-sm text-muted sm:grid-cols-2">
+              {selectedProject.highlights.map((highlight) => (
+                <li key={highlight} className="rounded-md bg-tint px-3 py-2">{highlight}</li>
+              ))}
+            </ul>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-stroke/60">
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.skills.map((s) => (
-                  <span key={s} className="text-xs font-mono bg-surface border border-stroke px-3 py-1 rounded-full text-muted">
-                    {s}
-                  </span>
-                ))}
-              </div>
+            <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+              {selectedProject.skills.map((skill) => (
+                <li key={skill} className="rounded-md border border-stroke px-2.5 py-1 text-xs text-muted">{skill}</li>
+              ))}
+            </ul>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {selectedProject.repoUrl && (
-                  <a
-                    href={selectedProject.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 border border-stroke text-text-primary font-medium px-6 py-3 rounded-full text-xs hover:border-text-primary/50 transition-colors"
-                  >
-                    <span>View on GitHub</span>
-                    <span>↗</span>
-                  </a>
-                )}
-                {selectedProject.demoUrl && (
-                  <a
-                    href={selectedProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 accent-gradient text-bg font-medium px-6 py-3 rounded-full text-xs hover:opacity-90 transition-opacity"
-                  >
-                    <span>Launch Live App</span>
-                    <span>↗</span>
-                  </a>
-                )}
-              </div>
+            <div className="mt-4 border-t border-stroke pt-2">
+              <ProjectLinks project={selectedProject} />
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 };

@@ -1,51 +1,19 @@
 @import "tailwindcss";
 
-/* --------------------------------------------------------------------------
-   THEME COLOR VARIABLES (Classic, Cyberpunk, Nord, Midnight, Solarized)
-   -------------------------------------------------------------------------- */
-:root, [data-theme="classic"] {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --text: #f5f5f5;
-  --muted: #888888;
-  --stroke: #242424;
-  --accent: #f5f5f5;
-}
-
-[data-theme="cyberpunk"] {
-  --bg: #0b0217;
-  --surface: #18052e;
-  --text: #ffee00;
-  --muted: #ff3399;
-  --stroke: #00a3a3;
-  --accent: #00ffff;
-}
-
-[data-theme="nord"] {
-  --bg: #1a1e24;
-  --surface: #242a32;
-  --text: #eceff4;
-  --muted: #8892b0;
-  --stroke: #3b4252;
-  --accent: #88c0d0;
-}
-
-[data-theme="midnight"] {
-  --bg: #080811;
-  --surface: #121222;
-  --text: #f0f0ff;
-  --muted: #7979a5;
-  --stroke: #242442;
-  --accent: #a855f7;
-}
-
-[data-theme="solarized"] {
-  --bg: #00161c;
-  --surface: #00232c;
-  --text: #93a1a1;
-  --muted: #586e75;
-  --stroke: #073642;
-  --accent: #d33682;
+:root {
+  color-scheme: light;
+  --bg: #faf7f1;
+  --surface: #ffffff;
+  --tint: #eee4d6;
+  --text: #302820;
+  --muted: #66594c;
+  --stroke: #d8cbbb;
+  --accent: #573e30;
+  --accent-alt: #76533c;
+  --signal: #805c37;
+  --on-accent: #fff;
+  --card-shadow: 0 16px 38px -30px rgb(85 62 40 / 42%);
+  --card-shadow-hover: 0 24px 52px -28px rgb(85 62 40 / 37%);
 }
 
 @theme {
@@ -54,28 +22,113 @@
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-text-primary: var(--text);
   --color-muted: var(--muted);
   --color-stroke: var(--stroke);
   --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-on-accent: var(--on-accent);
 }
 
 body, html {
-  background-color: var(--bg) !important;
-  color: var(--text) !important;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-body), sans-serif;
   overflow-x: hidden;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+::selection {
+  background: #e5d3bd;
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .accent-gradient {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(115deg, var(--accent), var(--accent-alt));
 }
 
 .accent-gradient-text {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(115deg, var(--accent), var(--accent-alt));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+#root [id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.editorial-wrap {
+  width: min(calc(100% - clamp(2rem, 7vw, 6rem)), 78rem);
+  margin-inline: auto;
+}
+
+.hero-cover {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: radial-gradient(ellipse at 90% 10%, #eadac5, transparent 62%),
+    linear-gradient(120deg, #fff 5%, var(--bg) 58%, #f2eadf);
+}
+
+.hero-name {
+  font-size: clamp(4.5rem, 11vw, 9.25rem);
+  line-height: 0.83;
+  letter-spacing: -0.045em;
+}
+
+.hero-plot {
+  --grid-line: rgb(110 79 50 / 10%);
+  height: clamp(11rem, 27vw, 20.5rem);
+  background-color: var(--tint);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(ellipse at 45% 48%, #fdf9f1, transparent 76%);
+  background-position: center;
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+}
+
+.editorial-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.76rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.editorial-button:hover { background: var(--accent-alt); }
+
+.editorial-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 0.26em;
+}
+
+.editorial-link:hover { text-decoration: underline; }
+
+.paper-card { box-shadow: var(--card-shadow); }
+.paper-card:hover { box-shadow: var(--card-shadow-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 @keyframes scroll-down {
@@ -105,12 +158,6 @@ body, html {
 .animate-gradient-shift {
   background-size: 200% 200%;
   animation: gradient-shift 6s ease infinite;
-}
-
-/* Halftone Pattern for Selected Work Cards */
-.halftone-overlay {
-  background-image: radial-gradient(circle, #000000 1px, transparent 1px);
-  background-size: 4px 4px;
 }
 
 /* Range sliders (Playground / Credit-Risk Simulator) */

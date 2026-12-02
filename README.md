@@ -1,6 +1,6 @@
 # 🖥️ Atharv Dhiman // Virtual OS Portfolio
 
-Welcome to the GitHub repository for my interactive **Virtual OS Portfolio**. This project is designed as a futuristic, cyberpunk-style dashboard inspired by terminal HUDs and retro-modern gaming consoles. It serves as a live, fully functional showcase of my work as a **Data Science Practitioner & Machine Learning Engineer**.
+Welcome to the GitHub repository for my data science portfolio. It features project case studies, model results, and interactive machine learning experiments in an editorial layout.
 
 🔗 **Live Link**: [Atharv Dhiman Portfolio](https://github.com/AtharvDhiman) *(Link your deployment here)*
 
@@ -19,7 +19,7 @@ A fully interactive, real-time machine learning training simulator where visitor
 
 ### 2. 🐚 Interactive CLI Terminal
 A functional mock-bash shell that responds to keyboard commands.
-- Support for commands like `help`, `about`, `ls` (lists projects), `theme nord` (switches UI themes), `clear`, and `projects`.
+- Support for commands like `help`, `about`, `ls` (lists projects), `clear`, and `projects`.
 - Features history navigation (using Up/Down arrow keys) and tab-autocompletion.
 
 ### 3. 📂 Code Projects Catalog

@@ -10,9 +10,9 @@ import { Galton, ROWS, BINS, fairPmf } from '../lib/galton';
 // and watch the test genuinely reject; release and watch the pile heal.
 // ---------------------------------------------------------------------------
 
-const AMBER = '#fbbf24';
-const ROSE = '#f87171';
-const EMERALD = '#34d399';
+const AMBER = '#8a5311';
+const ROSE = '#b43353';
+const EMERALD = '#087653';
 const TILT_P = 0.13; // bias while held
 
 export const GaltonSection: React.FC = () => {

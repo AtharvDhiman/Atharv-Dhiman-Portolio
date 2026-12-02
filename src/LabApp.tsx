@@ -1,32 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Logo } from './components/Logo';
 import { GaltonSection } from './components/GaltonSection';
 
 // ---------------------------------------------------------------------------
 // LabApp — /lab: live statistical experiments that don't fit the landing
 // page's train → deploy → monitor → segment → forecast → detect story.
-// Shares the main site's theme system (same tokens, same localStorage key).
+// Shares the main site's light palette.
 // ---------------------------------------------------------------------------
 
 export function LabApp() {
-  const [theme, setTheme] = useState<string>(() => localStorage.getItem('portfolio-theme') || 'classic');
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.body.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
-
-  const cycleTheme = () => {
-    const themes = ['classic', 'cyberpunk', 'nord', 'midnight', 'solarized'];
-    setTheme(themes[(themes.indexOf(theme) + 1) % themes.length]);
-  };
-
   return (
-    <div className="bg-bg min-h-screen text-text-primary selection:bg-white/20 selection:text-white transition-colors duration-400">
+    <div className="bg-bg min-h-screen text-text-primary transition-colors duration-400">
       {/* Slim lab header */}
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2.5 sm:pt-4 px-2 select-none">
-        <nav className="inline-flex items-center gap-1.5 rounded-full backdrop-blur-md border border-white/10 bg-surface/90 px-2 py-1.5 sm:py-2">
+        <nav className="inline-flex items-center gap-1.5 rounded-full backdrop-blur-md border border-stroke bg-surface/90 px-2 py-1.5 sm:py-2 paper-card">
           <a
             href="/"
             className="group relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full p-[1px] shrink-0"
@@ -46,14 +33,6 @@ export function LabApp() {
           >
             ← portfolio
           </a>
-          <button
-            onClick={cycleTheme}
-            className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-bg/80 border border-stroke text-accent hover:border-white/30 transition-all duration-200 shrink-0 cursor-pointer"
-            title="Click to switch theme"
-          >
-            <span className="w-2 h-2 rounded-full accent-gradient animate-pulse shrink-0" />
-            <span className="font-bold">{theme.toUpperCase()}</span>
-          </button>
         </nav>
       </header>
 
@@ -61,7 +40,7 @@ export function LabApp() {
         {/* Lab intro */}
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-8 md:pt-14 text-center">
           <h1 className="text-4xl md:text-6xl font-normal text-text-primary tracking-tight">
-            The <span className="font-display italic">lab</span>
+            The <span className="font-display italic accent-gradient-text">lab</span>
           </h1>
           <p className="text-sm text-muted max-w-lg mx-auto mt-4 font-normal">
             Live statistical experiments, built on the same honesty contract as

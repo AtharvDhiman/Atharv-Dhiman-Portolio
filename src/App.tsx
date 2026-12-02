@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { LoadingScreen } from './components/LoadingScreen';
+import React from 'react';
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BoundaryFrame } from './components/BoundaryFrame';
@@ -12,42 +12,33 @@ import { StatsSection } from './components/StatsSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
 
 export function App() {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [theme, setTheme] = useState<string>(() => localStorage.getItem('portfolio-theme') || 'classic');
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.body.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
-
-  const cycleTheme = () => {
-    const themes = ['classic', 'cyberpunk', 'nord', 'midnight', 'solarized'];
-    const nextIndex = (themes.indexOf(theme) + 1) % themes.length;
-    setTheme(themes[nextIndex]);
-  };
+  const { scrollYProgress } = useScroll();
+  const scrollProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.25 });
 
   return (
-    <div className="bg-bg min-h-screen text-text-primary selection:bg-white/20 selection:text-white transition-colors duration-400">
-      {isLoading && (
-        <LoadingScreen onComplete={() => setIsLoading(false)} />
-      )}
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen text-text-primary transition-colors duration-400">
+        <motion.div
+          aria-hidden="true"
+          className="accent-gradient fixed inset-x-0 top-0 z-[60] h-[2px] origin-left"
+          style={{ scaleX: scrollProgress }}
+        />
+        <Navbar />
 
-      <Navbar theme={theme} onCycleTheme={cycleTheme} />
+        <main>
+          <HeroSection />
+          <StatsSection />
+          <SelectedWorksSection />
+          <JournalSection />
+          <ExplorationsSection />
+          <BoundaryFrame />
+          <MechanismsSection />
+          <PlaygroundSection />
+        </main>
 
-      <main>
-        <HeroSection />
-        <BoundaryFrame />
-        <MechanismsSection />
-        <SelectedWorksSection />
-        <PlaygroundSection />
-        <JournalSection />
-        <ExplorationsSection />
-        <StatsSection />
-      </main>
-
-      <ContactFooterSection theme={theme} onCycleTheme={cycleTheme} />
-    </div>
+        <ContactFooterSection />
+      </div>
+    </MotionConfig>
   );
 }
 

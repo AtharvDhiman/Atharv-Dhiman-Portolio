@@ -106,7 +106,7 @@ export const CreditRiskSimulator: React.FC = () => {
 
   const foirPct = result.foir * 100;
   const foirColor =
-    result.foir <= 0.3 ? '#34d399' : result.foir <= 0.4 ? '#fbbf24' : '#f87171';
+    result.foir <= 0.3 ? '#087653' : result.foir <= 0.4 ? '#8a5311' : '#b43353';
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -253,8 +253,8 @@ export const CreditRiskSimulator: React.FC = () => {
               <span
                 className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
                   reason.ok
-                    ? 'bg-emerald-500/15 text-emerald-400'
-                    : 'bg-rose-500/15 text-rose-400'
+                    ? 'bg-emerald-50 text-emerald-800'
+                    : 'bg-rose-50 text-rose-800'
                 }`}
               >
                 {reason.ok ? '✓' : '!'}

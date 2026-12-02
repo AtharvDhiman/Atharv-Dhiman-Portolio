@@ -31,7 +31,7 @@ const Bars: React.FC<{ bars: NonNullable<AssistantAnswer['bars']> }> = ({
           </div>
           <div className="h-5 min-w-0 flex-1 overflow-hidden rounded bg-stroke">
             <div
-              className="accent-gradient flex h-full items-center justify-end rounded pr-2 text-[10px] font-semibold text-bg"
+              className="accent-gradient flex h-full items-center justify-end rounded pr-2 text-[10px] font-semibold text-on-accent"
               style={{
                 width: `${(b.value / max) * 100}%`,
                 transition: 'width 0.6s ease',
@@ -157,7 +157,7 @@ export const DataAssistant: React.FC = () => {
           <button
             type="submit"
             aria-label="Send"
-            className="accent-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-bg transition-transform hover:scale-105"
+            className="accent-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-accent transition-transform hover:scale-105"
           >
             <span className="text-lg">↑</span>
           </button>

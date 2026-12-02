@@ -11,8 +11,8 @@ import { telemetry } from '../lib/telemetry';
 // actual computed values — never eased. Zero network, zero storage.
 // ---------------------------------------------------------------------------
 
-const CLUSTER_COLORS = ['#34d399', '#a78bfa', '#fbbf24', '#38bdf8', '#f87171', '#f472b6'];
-const UNSEGMENTED = '#8892a6';
+const CLUSTER_COLORS = ['#087653', '#6443bb', '#8a5311', '#50642d', '#b43353', '#a03686'];
+const UNSEGMENTED = '#62545e';
 
 export const SegmentationSection: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -160,7 +160,7 @@ export const SegmentationSection: React.FC = () => {
         if (i === 0) ectx.moveTo(x, y);
         else ectx.lineTo(x, y);
       });
-      ectx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#f5f5f5';
+      ectx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#75385e';
       ectx.lineWidth = 1.25;
       ectx.stroke();
       // mark the active k
@@ -170,7 +170,7 @@ export const SegmentationSection: React.FC = () => {
         const y = h - 4 - (vals[ki] / max) * (h - 8);
         ectx.beginPath();
         ectx.arc(x, y, 3, 0, Math.PI * 2);
-        ectx.strokeStyle = '#f87171';
+        ectx.strokeStyle = '#b43353';
         ectx.lineWidth = 1.5;
         ectx.stroke();
       }

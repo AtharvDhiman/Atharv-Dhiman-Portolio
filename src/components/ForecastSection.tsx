@@ -11,8 +11,8 @@ import { telemetry } from '../lib/telemetry';
 // — even when negative. Zero network, zero storage.
 // ---------------------------------------------------------------------------
 
-const AMBER = '#fbbf24';
-const ROSE = '#f87171';
+const FORECAST_LINE = '#8a5311';
+const ROSE = '#b43353';
 
 export const ForecastSection: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -50,7 +50,7 @@ export const ForecastSection: React.FC = () => {
     };
 
     const accent = () =>
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#f5f5f5';
+      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#573e30';
     const muted = () =>
       getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#888';
 
@@ -111,7 +111,7 @@ export const ForecastSection: React.FC = () => {
           started = true;
         } else ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = AMBER;
+      ctx.strokeStyle = FORECAST_LINE;
       ctx.lineWidth = 1.25;
       ctx.globalAlpha = 0.8;
       ctx.stroke();
@@ -149,19 +149,19 @@ export const ForecastSection: React.FC = () => {
         ctx.lineTo(fanX, Y(fc.currentPred - band));
         ctx.lineTo(fanX, Y(fc.currentPred + band));
         ctx.closePath();
-        ctx.fillStyle = AMBER;
+        ctx.fillStyle = FORECAST_LINE;
         ctx.globalAlpha = 0.14;
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.beginPath();
         ctx.moveTo(nowX, Y(yNow));
         ctx.lineTo(fanX, Y(fc.currentPred));
-        ctx.strokeStyle = AMBER;
+        ctx.strokeStyle = FORECAST_LINE;
         ctx.lineWidth = 1.75;
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(fanX, Y(fc.currentPred), 3, 0, Math.PI * 2);
-        ctx.fillStyle = AMBER;
+        ctx.fillStyle = FORECAST_LINE;
         ctx.fill();
       }
     };
@@ -303,7 +303,7 @@ export const ForecastSection: React.FC = () => {
                 actual
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-0.5 w-4" style={{ background: AMBER }} />
+                <span className="inline-block h-0.5 w-4" style={{ background: FORECAST_LINE }} />
                 forecast (+600ms)
               </span>
               <span>model AR({AR_ORDER})</span>

@@ -58,23 +58,23 @@ const TIER_META: Record<
   RiskTier,
   { label: string; rate: number; accent: string; decision: string }
 > = {
-  P1: { label: 'Prime', rate: 9.5, accent: '#34d399', decision: 'Auto-approve' },
+  P1: { label: 'Prime', rate: 9.5, accent: '#087653', decision: 'Auto-approve' },
   P2: {
     label: 'Near-prime',
     rate: 11.5,
-    accent: '#38bdf8',
+    accent: '#65485f',
     decision: 'Approve',
   },
   P3: {
     label: 'Sub-prime',
     rate: 14.5,
-    accent: '#fbbf24',
+    accent: '#8a5311',
     decision: 'Approve with conditions',
   },
   P4: {
     label: 'High risk',
     rate: 18.5,
-    accent: '#f87171',
+    accent: '#b43353',
     decision: 'Manual review / likely decline',
   },
 };

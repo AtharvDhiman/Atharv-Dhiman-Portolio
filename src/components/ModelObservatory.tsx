@@ -13,9 +13,9 @@ import type { BoundaryMetrics, UnderwriterMetrics, TelemetryEvent } from '../lib
 // monitoring, not tracking.
 // ---------------------------------------------------------------------------
 
-const OK = '#34d399'; // emerald-400
-const WARN = '#fbbf24'; // amber-400
-const ALERT = '#f87171'; // rose-400
+const OK = '#087653';
+const WARN = '#8a5311';
+const ALERT = '#b43353';
 
 const ACC_ALERT = 0.88; // drift alert threshold on holdout accuracy
 const ACC_CLEAR = 0.92;

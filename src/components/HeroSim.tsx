@@ -18,12 +18,11 @@ const BATCH = 32;
 const BATCHES_PER_FRAME = 3;
 const LR = 0.12;
 const WEIGHT_DECAY = 1e-4;
-// Start after the loading screen fades (~3.1s) so visitors actually SEE the
-// early convergence — the fun part — instead of arriving at a solved model.
+// Paint the initial field for a moment before training begins.
 const START_DELAY_MS = 2600;
 
-const COL_REPAID = [52, 211, 153] as const; // emerald-400
-const COL_DEFAULT = [248, 113, 113] as const; // rose-400
+const COL_REPAID = [8, 118, 83] as const;
+const COL_DEFAULT = [180, 51, 83] as const;
 const FILL_REPAID = `rgba(${COL_REPAID.join(',')},0.8)`;
 const FILL_DEFAULT = `rgba(${COL_DEFAULT.join(',')},0.8)`;
 
@@ -74,14 +73,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
     let stallTimer = 0;
     let startTimer = 0;
     let loopStarted = false;
-    let accent = cssVar('--accent', '#f5f5f5');
-    const themeObserver = new MutationObserver(() => {
-      accent = cssVar('--accent', '#f5f5f5');
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
+    const accent = cssVar('--accent', '#573e30');
 
     // ---- sizing -----------------------------------------------------------
     const mobile = window.innerWidth < 640;
@@ -408,7 +400,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
       };
       warm();
     } else {
-      // draw the untrained world immediately; SGD starts as the loader fades
+      // Draw the untrained world, then start SGD.
       field.evalSlice(net, 1);
       field.contour();
       paintStatic();
@@ -433,7 +425,6 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
       window.removeEventListener('pointercancel', endHold);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
-      themeObserver.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -450,7 +441,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
       compact ? 'px-2 py-0.5 text-[8px]' : 'px-2.5 py-0.5 text-[9px]'
     } ${
       frozen
-        ? 'border-rose-400/60 text-rose-300'
+        ? 'border-accent/40 bg-tint text-accent'
         : 'border-stroke text-muted hover:border-accent/60 hover:text-text-primary'
     }`;
 
@@ -480,7 +471,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
       {/* Telemetry HUD — raw values straight from the sim, updated at 4Hz.
           pointer-events-none so the strip never shields the canvas; only the
           freeze button re-enables events. */}
-      <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden flex-col gap-1 text-left sm:flex md:bottom-4 md:left-5">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden flex-col gap-1 rounded-xl border border-stroke/70 bg-surface/95 p-2.5 text-left sm:flex md:bottom-4 md:left-5">
         <div className="flex items-center gap-2.5 font-mono text-[10px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: `rgb(${COL_REPAID.join(',')})` }} />
@@ -507,7 +498,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
             {frozen ? 'frozen — drift is degrading accuracy' : 'freeze model'}
           </button>
         </div>
-        <p className="max-w-[300px] font-mono text-[9px] leading-relaxed text-muted/80">
+        <p className="max-w-[300px] font-mono text-[9px] leading-relaxed text-muted">
           live: a risk classifier is training on this page, in your browser —
           nothing leaves it. drag the applicants; hold to inject a cohort.
         </p>
@@ -517,7 +508,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
       <div
         className={`pointer-events-none absolute ${
           framed ? 'bottom-2' : 'bottom-28'
-        } left-1/2 z-20 flex w-full -translate-x-1/2 flex-col items-center gap-0.5 px-3 sm:hidden`}
+        } left-1/2 z-20 flex w-max max-w-[95%] -translate-x-1/2 flex-col items-center gap-0.5 rounded-lg border border-stroke/70 bg-surface/95 px-2 py-1 sm:hidden`}
       >
         <div className="flex items-center gap-2 whitespace-nowrap font-mono text-[9px] text-muted">
           <span>epoch <span ref={hud('epoch')} className="text-text-primary">0000</span></span>
@@ -527,7 +518,7 @@ export const HeroSim: React.FC<HeroSimProps> = ({ headlineRef, framed = false })
             {frozen ? 'frozen' : 'freeze'}
           </button>
         </div>
-        <p className="font-mono text-[8px] text-muted/70">
+        <p className="text-center font-mono text-[8px] text-muted">
           a live classifier trains in your browser — nothing leaves this page
         </p>
       </div>

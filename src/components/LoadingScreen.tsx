@@ -97,7 +97,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           className="h-full accent-gradient origin-left transition-transform duration-75 ease-out"
           style={{
             transform: `scaleX(${count / 100})`,
-            boxShadow: '0 0 8px rgba(137, 170, 204, 0.35)',
+            boxShadow: '0 0 8px color-mix(in srgb, var(--accent) 24%, transparent)',
           }}
         />
       </div>
