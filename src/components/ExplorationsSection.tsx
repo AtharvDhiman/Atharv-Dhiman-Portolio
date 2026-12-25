@@ -9,52 +9,28 @@ interface SkillItem {
 
 const SKILL_GROUPS: SkillItem[] = [
   {
-    title: 'Python & SQL for Analytics',
-    category: 'Languages',
-    description: 'Writing analysis-ready Python and SQL, from data pulls and joins to scripted pipelines powering scoring applications.',
-    tags: ['Python', 'pandas', 'NumPy', 'SQL', 'Git'],
+    title: 'Data preparation and analysis',
+    category: 'Languages & Tools',
+    description: 'I use Python and SQL to prepare data for modelling. For FinRisk, I checked 61 credit bureau features and removed 19 redundant ones.',
+    tags: ['Python', 'SQL', 'Git', 'pandas', 'NumPy'],
   },
   {
-    title: 'Machine Learning Classifiers & Models',
+    title: 'Risk prediction and image classification',
     category: 'Machine Learning',
-    description: 'Cross-validated classification pipelines comparing Logistic Regression, Random Forest and Gradient Boosting, with hyperparameter tuning, model evaluation (F1, precision and recall) and feature importance analysis.',
-    tags: ['scikit-learn', 'Gradient Boosting', 'Cross-Validation', 'Feature Importance'],
+    description: 'I compared classifiers for credit risk, trained a CNN with attention for PlantGuard AI and tracked customer lifetime value experiments in MLflow.',
+    tags: ['scikit-learn', 'PyTorch', 'MLflow', 'CNN with attention', 'Random Forest', 'Gradient Boosting'],
   },
   {
-    title: 'Relational Databases & Data Modelling',
-    category: 'Databases',
-    description: 'Designing relational and star-schema data models in PostgreSQL, MySQL and SQLite, with ETL and batch scoring pipelines that feed analytics and BI exports.',
-    tags: ['PostgreSQL', 'MySQL', 'SQLite', 'ETL Pipelines'],
+    title: 'Credit risk reporting',
+    category: 'Data & BI',
+    description: 'I built a star-schema export for Power BI to analyse loan eligibility and risk tiers across 45,160 eligible applicants.',
+    tags: ['Power BI'],
   },
   {
-    title: 'Exploratory Data Analysis & Feature Engineering',
-    category: 'Data Analysis',
-    description: 'Data cleaning and EDA with statistical testing (hypothesis testing, Chi-Square, correlation analysis), plus Excel Power Query and pivot-table reporting.',
-    tags: ['pandas', 'NumPy', 'SciPy', 'Excel (Power Query)'],
-  },
-  {
-    title: 'Power BI, Tableau & Interactive Visualizations',
-    category: 'BI & Visualisation',
-    description: 'KPI dashboards with Power BI (DAX) and Tableau on star-schema models, alongside Matplotlib, Seaborn and Chart.js visuals.',
-    tags: ['Power BI', 'Tableau', 'DAX', 'Seaborn', 'Chart.js', 'Matplotlib'],
-  },
-  {
-    title: 'Flask, Streamlit & Cloud Deployment',
-    category: 'Tools & Deployment',
-    description: 'Shipping Flask and Streamlit apps and ONNX Runtime models from Jupyter notebooks to production on Vercel and Render, versioned with Git and GitHub.',
-    tags: ['Flask', 'Streamlit', 'ONNX Runtime', 'Git & GitHub', 'Jupyter', 'Vercel', 'Render'],
-  },
-  {
-    title: 'Deep Learning & Explainable Vision',
-    category: 'Deep Learning',
-    description: 'PyTorch CNN models with CBAM attention, calibrated confidence scores and Grad-CAM heat maps. ONNX Runtime powers the app’s ability to reject unreliable photos and show what drove each prediction.',
-    tags: ['PyTorch', 'CNN + CBAM Attention', 'Grad-CAM', 'ONNX Runtime'],
-  },
-  {
-    title: 'Customer Analytics & Experiment Tracking',
-    category: 'Predictive Modelling',
-    description: 'BG/NBD and Gamma-Gamma customer lifetime value models, regressors benchmarked on 5-fold cross-validated R-squared, and every run tracked in MLflow.',
-    tags: ['BG/NBD CLV', 'MLflow', 'R-squared', 'Gamma-Gamma'],
+    title: 'Model serving and web apps',
+    category: 'Deployment',
+    description: 'I used Flask for real-time and batch scoring, Streamlit for customer analytics and ONNX Runtime for plant disease detection.',
+    tags: ['Flask', 'Streamlit', 'ONNX Runtime'],
   },
 ];
 

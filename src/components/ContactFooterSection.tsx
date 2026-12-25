@@ -56,7 +56,7 @@ export function ContactFooterSection() {
                 Copy email
               </button>
               <a href="/Atharv-Dhiman-Resume.pdf" download className="editorial-link px-2 py-2 text-sm">
-                Download résumé <span aria-hidden="true">↓</span>
+                Download Resume <span aria-hidden="true">↓</span>
               </a>
             </div>
             <p role="status" className="mt-1 min-h-5 text-xs text-muted">{copyStatus}</p>
